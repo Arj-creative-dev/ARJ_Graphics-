@@ -2,52 +2,205 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ARJ Graphics</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-box reveal">
-    <h1>ARJ GRAPHICS</h1>
-    <p>
-      Simple, clean, and creative<br>
-      solutions for your digital needs.
-    </p>
+  <!-- ══ SECTION 1: HERO ════════════════════════════════════════════════ -->
+  <section id="hero">
 
-    <div class="arrow" id="scrollArrow">
-      <span></span>
-      <span></span>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="services">
-  <h2 class="reveal">What We Create</h2>
-
-  <div class="cards">
-
-    <div class="card reveal">
-      <h3>Social Media Designs</h3>
-      <div class="img"></div>
+    <!-- Logo — always centered -->
+    <div class="logo">
+      <span>ARJ</span>
+      <!-- LOGO: <img src="logo.png" alt="ARJ" style="height:36px"> -->
     </div>
 
-    <div class="card reveal">
-      <h3>Printable Activity Sheets</h3>
-      <div class="img"></div>
+    <!-- Hero body -->
+    <div class="hero-body fade-up">
+
+      <!-- Product stack image -->
+      <div class="hero-image">
+        <!--
+          YOUR IMAGE: <img src="product-stack.png" alt="Products" style="width:100%;display:block">
+        -->
+        <div class="stack-placeholder">
+          <div class="stack-card"></div>
+          <div class="stack-card"></div>
+          <div class="stack-card"></div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="hero-text">
+        <h1>ARJ Graphics</h1>
+        <p>Simple, clean, and creative solutions for your digital needs.</p>
+        <button class="btn-get-started" onclick="scrollToSection2()">Get Started</button>
+      </div>
+
     </div>
 
-    <div class="card reveal">
-      <h3>Kids' Story Books</h3>
-      <div class="img"></div>
+    <!-- Bouncing chevron — always centered -->
+    <div class="chevron-wrap bounce" onclick="scrollToSection2()">
+      <svg width="38" height="28" viewBox="0 0 38 28" fill="none">
+        <path d="M4 2 L19 14 L34 2"  stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 14 L19 26 L34 14" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
     </div>
 
-  </div>
-</section>
+  </section>
 
-<script src="script.js"></script>
+  <!-- ══ SECTION 2: WHAT WE CREATE ══════════════════════════════════════ -->
+  <section id="what-we-create">
+    <h2>What We Create</h2>
+
+    <!--
+      HOW TO EDIT CARDS:
+      • isNew badge → add/remove  <span class="badge-new">New!</span>  inside .card-image-wrap
+      • Image       → replace <svg> with <img src="your-image.jpg" alt="Title">
+      • Link        → change href="" on the <a class="product-card">
+    -->
+
+    <!-- ROW 1 -->
+    <div class="card-row fade-up">
+      <p class="category">Printable activities sheet</p>
+      <div class="carousel">
+        <button class="arrow-btn" onclick="prevCard(0)">&#8249;</button>
+        <div class="carousel-window">
+          <div class="carousel-track" id="track-0">
+
+            <a href="https://example.com/1" target="_blank" class="product-card">
+              <div class="card-title">Title</div>
+              <div class="card-image-wrap">
+                <svg viewBox="0 0 160 110"><rect width="160" height="70" fill="#87ceeb"/><ellipse cx="45" cy="30" rx="26" ry="16" fill="white" opacity=".9"/><ellipse cx="62" cy="25" rx="18" ry="13" fill="white" opacity=".9"/><ellipse cx="110" cy="22" rx="20" ry="13" fill="white" opacity=".8"/><rect y="70" width="160" height="40" fill="#5a8a3c"/><ellipse cx="80" cy="70" rx="90" ry="16" fill="#6db35a"/></svg>
+                <span class="badge-new">New!</span>
+              </div>
+              <div class="card-footer"><span class="btn-see-more">See more</span></div>
+            </a>
+
+            <a href="https://example.com/2" target="_blank" class="product-card">
+              <div class="card-title">Title</div>
+              <div class="card-image-wrap">
+                <svg viewBox="0 0 160 110"><rect width="160" height="70" fill="#87ceeb"/><ellipse cx="45" cy="30" rx="26" ry="16" fill="white" opacity=".9"/><ellipse cx="110" cy="22" rx="20" ry="13" fill="white" opacity=".8"/><rect y="70" width="160" height="40" fill="#5a8a3c"/><ellipse cx="80" cy="70" rx="90" ry="16" fill="#6db35a"/></svg>
+              </div>
+              <div class="card-footer"><span class="btn-see-more">See more</span></div>
+            </a>
+
+            <a href="https://example.com/3" target="_blank" class="product-card">
+              <div class="card-title">Title</div>
+              <div class="card-image-wrap">
+                <svg viewBox="0 0 160 110"><rect width="160" height="70" fill="#87ceeb"/><ellipse cx="62" cy="25" rx="18" ry="13" fill="white" opacity=".9"/><ellipse cx="110" cy="22" rx="20" ry="13" fill="white" opacity=".8"/><rect y="70" width="160" height="40" fill="#5a8a3c"/><ellipse cx="80" cy="70" rx="90" ry="16" fill="#6db35a"/></svg>
+              </div>
+              <div class="card-footer"><span class="btn-see-more">See more</span></div>
+            </a>
+
+          </div>
+        </div>
+        <button class="arrow-btn" onclick="nextCard(0)">&#8250;</button>
+      </div>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="card-row fade-up">
+      <p class="category">Printable activities sheet</p>
+      <div class="carousel">
+        <button class="arrow-btn" onclick="prevCard(1)">&#8249;</button>
+        <div class="carousel-window">
+          <div class="carousel-track" id="track-1">
+
+            <a href="https://example.com/4" target="_blank" class="product-card">
+              <div class="card-title">Title</div>
+              <div class="card-image-wrap">
+                <svg viewBox="0 0 160 110"><rect width="160" height="70" fill="#87ceeb"/><ellipse cx="45" cy="30" rx="26" ry="16" fill="white" opacity=".9"/><rect y="70" width="160" height="40" fill="#5a8a3c"/><ellipse cx="80" cy="70" rx="90" ry="16" fill="#6db35a"/></svg>
+              </div>
+              <div class="card-footer"><span class="btn-see-more">See more</span></div>
+            </a>
+
+            <a href="https://example.com/5" target="_blank" class="product-card">
+              <div class="card-title">Title</div>
+              <div class="card-image-wrap">
+                <svg viewBox="0 0 160 110"><rect width="160" height="70" fill="#87ceeb"/><ellipse cx="110" cy="22" rx="20" ry="13" fill="white" opacity=".8"/><rect y="70" width="160" height="40" fill="#5a8a3c"/><ellipse cx="80" cy="70" rx="90" ry="16" fill="#6db35a"/></svg>
+              </div>
+              <div class="card-footer"><span class="btn-see-more">See more</span></div>
+            </a>
+
+            <a href="https://example.com/6" target="_blank" class="product-card">
+              <div class="card-title">Title</div>
+              <div class="card-image-wrap">
+                <svg viewBox="0 0 160 110"><rect width="160" height="70" fill="#87ceeb"/><ellipse cx="45" cy="30" rx="26" ry="16" fill="white" opacity=".9"/><ellipse cx="62" cy="25" rx="18" ry="13" fill="white" opacity=".9"/><rect y="70" width="160" height="40" fill="#5a8a3c"/><ellipse cx="80" cy="70" rx="90" ry="16" fill="#6db35a"/></svg>
+                <span class="badge-new">New!</span>
+              </div>
+              <div class="card-footer"><span class="btn-see-more">See more</span></div>
+            </a>
+
+          </div>
+        </div>
+        <button class="arrow-btn" onclick="nextCard(1)">&#8250;</button>
+      </div>
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="card-row fade-up">
+      <p class="category">Printable activities sheet</p>
+      <div class="carousel">
+        <button class="arrow-btn" onclick="prevCard(2)">&#8249;</button>
+        <div class="carousel-window">
+          <div class="carousel-track" id="track-2">
+
+            <a href="https://example.com/7" target="_blank" class="product-card">
+              <div class="card-title">Title</div>
+              <div class="card-image-wrap">
+                <svg viewBox="0 0 160 110"><rect width="160" height="70" fill="#87ceeb"/><ellipse cx="45" cy="30" rx="26" ry="16" fill="white" opacity=".9"/><rect y="70" width="160" height="40" fill="#5a8a3c"/><ellipse cx="80" cy="70" rx="90" ry="16" fill="#6db35a"/></svg>
+              </div>
+              <div class="card-footer"><span class="btn-see-more">See more</span></div>
+            </a>
+
+            <a href="https://example.com/8" target="_blank" class="product-card">
+              <div class="card-title">Title</div>
+              <div class="card-image-wrap">
+                <svg viewBox="0 0 160 110"><rect width="160" height="70" fill="#87ceeb"/><ellipse cx="110" cy="22" rx="20" ry="13" fill="white" opacity=".8"/><rect y="70" width="160" height="40" fill="#5a8a3c"/><ellipse cx="80" cy="70" rx="90" ry="16" fill="#6db35a"/></svg>
+              </div>
+              <div class="card-footer"><span class="btn-see-more">See more</span></div>
+            </a>
+
+            <a href="https://example.com/9" target="_blank" class="product-card">
+              <div class="card-title">Title</div>
+              <div class="card-image-wrap">
+                <svg viewBox="0 0 160 110"><rect width="160" height="70" fill="#87ceeb"/><ellipse cx="62" cy="25" rx="18" ry="13" fill="white" opacity=".9"/><rect y="70" width="160" height="40" fill="#5a8a3c"/><ellipse cx="80" cy="70" rx="90" ry="16" fill="#6db35a"/></svg>
+              </div>
+              <div class="card-footer"><span class="btn-see-more">See more</span></div>
+            </a>
+
+          </div>
+        </div>
+        <button class="arrow-btn" onclick="nextCard(2)">&#8250;</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══ FOOTER ══════════════════════════════════════════════════════════ -->
+  <footer>
+    <div class="social-icons">
+      <!-- UPDATE: replace href with your real social media links -->
+      <a href="https://instagram.com/" target="_blank" aria-label="Instagram" class="icon-instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://tiktok.com/"    target="_blank" aria-label="TikTok"    class="icon-tiktok">   <i class="fab fa-tiktok"></i></a>
+      <a href="https://pinterest.com/" target="_blank" aria-label="Pinterest" class="icon-pinterest"><i class="fab fa-pinterest"></i></a>
+      <a href="https://facebook.com/"  target="_blank" aria-label="Facebook"  class="icon-facebook"> <i class="fab fa-facebook"></i></a>
+    </div>
+    <p>© 2026 All rights reserved</p>
+  </footer>
+
+  <!-- ══ JAVASCRIPT ══════════════════════════════════════════════════════ -->
+  <script src="function.js">
+ 
+  </script>
+
 </body>
 </html>
